@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=350">
+  <title>FormSage</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-left">
+        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 22V12" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12L2 7" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 12L22 7" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h1 class="app-title">FormSage</h1>
+      </div>
+      <button id="settings-btn" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="status-indicator" id="status-indicator"></span>
+      <span class="status-text" id="status-text">Ready</span>
+    </div>
+
+    <!-- Main Actions -->
+    <div class="actions-section">
+      <button id="analyze-btn" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        Analyze Page
+      </button>
+      
+      <div class="actions-row">
+        <button id="fill-btn" class="btn btn-secondary" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Fill Suggested
+        </button>
+        <button id="ai-suggest-btn" class="btn btn-ai" style="display: none;" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/>
+          </svg>
+          <span id="ai-suggest-text">AI Suggest</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Preview -->
+    <div class="results-section" id="results-section" style="display: none;">
+      <div class="results-header">
+        <div class="results-header-left">
+          <h2 class="results-title">Detected Fields</h2>
+          <span class="results-summary" id="results-summary" style="display: none;"></span>
+        </div>
+        <span class="results-count" id="results-count">0</span>
+      </div>
+      <div class="results-list" id="results-list">
+        <!-- Field items populated dynamically -->
+      </div>
+    </div>
+
+    <!-- AI Section -->
+    <div class="ai-section">
+      <div class="ai-toggle-row">
+        <div class="ai-info">
+          <span class="ai-label">AI Suggestions</span>
+          <span class="ai-description" id="ai-status-text">Disabled - enable in settings</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="ai-toggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <!-- AI info banner (shown when AI is on but no API key) -->
+      <div class="ai-banner" id="ai-banner" style="display: none;">
+        <span class="ai-banner-text" id="ai-banner-text"></span>
+        <button class="ai-banner-action" id="ai-banner-action" style="display: none;">Configure</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <button id="profile-btn" class="link-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Edit Profile
+      </button>
+      <span class="footer-divider">&middot;</span>
+      <button id="privacy-btn" class="link-btn">Privacy</button>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirm-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Confirm Autofill</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Review the following fields before filling:</p>
+        <div class="confirm-list" id="confirm-list">
+          <!-- Confirmation items populated dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancel-fill">Cancel</button>
+        <button class="btn btn-primary" id="confirm-fill">Apply Fill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Preview Modal -->
+  <div class="modal-overlay" id="ai-preview-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>AI Suggestions</h2>
+        <button class="modal-close" id="ai-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">Review AI-generated suggestions before applying:</p>
+        <div class="ai-results-list" id="ai-results-list">
+          <!-- AI results populated dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="ai-cancel">Dismiss</button>
+        <button class="btn btn-ai" id="ai-accept">Accept Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

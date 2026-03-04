@@ -1,0 +1,61 @@
+# Personal Information
+personal:
+  first_name: ""
+  last_name: ""
+  preferred_name: ""
+  pronouns: ""
+
+# Contact Information
+contact:
+  email: ""
+  phone: ""
+  linkedin: ""
+  github: ""
+  portfolio: ""
+
+# Address
+address:
+  street: ""
+  city: ""
+  state: ""
+  zip: ""
+  county: ""
+  country: ""
+
+# Education (add multiple entries as needed)
+education:
+  - institution: ""
+    degree: ""
+    field_of_study: ""
+    graduation_date: ""
+    gpa: ""
+
+# Work Experience (add multiple entries as needed)
+work_experience:
+  - company: ""
+    title: ""
+    start_date: ""
+    end_date: ""
+    description: ""
+
+# Skills
+skills:
+  technical: []
+  languages: []
+  certifications: []
+
+# Work Authorization
+work_authorization:
+  authorized: "Yes"
+  sponsorship_needed: "No"
+  earliest_start_date: ""
+
+# EEO Information (optional, sensitive)
+eeo:
+  gender: ""
+  ethnicity: ""
+  veteran_status: ""
+  disability_status: ""
+
+# Custom Fields (add your own)
+custom: {}

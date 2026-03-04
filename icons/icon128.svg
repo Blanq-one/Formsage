@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="crystalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8L8 36V92L64 120L120 92V36L64 8Z" fill="url(#crystalGradient)"/>
+  <path d="M64 120V64" stroke="#ffffff" stroke-width="6"/>
+  <path d="M64 64L8 36" stroke="#ffffff" stroke-width="4" opacity="0.4"/>
+  <path d="M64 64L120 36" stroke="#ffffff" stroke-width="4" opacity="0.4"/>
+  <circle cx="64" cy="44" r="12" fill="#ffffff" opacity="0.9"/>
+  <path d="M64 8L8 36" stroke="#818cf8" stroke-width="2" opacity="0.6"/>
+  <path d="M64 8L120 36" stroke="#818cf8" stroke-width="2" opacity="0.6"/>
+</svg>

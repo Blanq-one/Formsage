@@ -1,0 +1,14 @@
+{
+    "name": "formsage",
+    "version": "1.0.0",
+    "description": "Privacy-first form autofill Chrome extension",
+    "type": "module",
+    "scripts": {
+        "build": "node build.js",
+        "dev": "node build.js --watch"
+    },
+    "devDependencies": {
+        "esbuild": "^0.24.0"
+    },
+    "dependencies": {}
+}
