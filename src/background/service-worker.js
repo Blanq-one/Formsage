@@ -16,6 +16,14 @@ import { taskRegistry } from '../tasks/task-registry.js';
 import { FormFillTask } from '../tasks/form-fill.js';
 import { JobTrackerTask } from '../tasks/job-tracker.js';
 
+// Register task plugins on every service worker startup
+// (onInstalled only fires on install/update, not on wake from idle)
+(async () => {
+    await taskRegistry.register(new FormFillTask());
+    await taskRegistry.register(new JobTrackerTask());
+    console.log('[FormSage] Tasks registered:', taskRegistry.getAll().map(t => t.id));
+})();
+
 // Install handler
 chrome.runtime.onInstalled.addListener(async (details) => {
     console.log('[FormSage] Extension installed:', details.reason);
@@ -34,11 +42,6 @@ chrome.runtime.onInstalled.addListener(async (details) => {
         // Open options page on first install
         chrome.runtime.openOptionsPage();
     }
-
-    // Register task plugins
-    await taskRegistry.register(new FormFillTask());
-    await taskRegistry.register(new JobTrackerTask());
-    console.log('[FormSage] Tasks registered:', taskRegistry.getAll().map(t => t.id));
 });
 
 // Message handler for cross-context communication

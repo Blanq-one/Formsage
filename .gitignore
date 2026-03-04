@@ -1,1 +1,4 @@
 node_modules/
+src/content/content-script.bundle.js
+*.zip
+.DS_Store

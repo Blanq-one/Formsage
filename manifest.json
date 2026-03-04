@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FormSage",
   "version": "1.0.0",
-  "description": "Privacy-first form autofill with constrained AI agents. Stores your data locally, suggests autofill actions, and requires explicit confirmation.",
+  "description": "Privacy-first form autofill and job tracking with constrained AI agents. All data stays local — no accounts, no cloud sync.",
   "permissions": [
     "storage",
     "activeTab",
