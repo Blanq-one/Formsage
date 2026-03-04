@@ -12,6 +12,9 @@
 
 import { generateBatchSuggestions, generateSuggestion, fallbackSuggestion, isAiEnabled } from '../ai/provider.js';
 import { loadParsedProfile } from '../profile/storage.js';
+import { taskRegistry } from '../tasks/task-registry.js';
+import { FormFillTask } from '../tasks/form-fill.js';
+import { JobTrackerTask } from '../tasks/job-tracker.js';
 
 // Install handler
 chrome.runtime.onInstalled.addListener(async (details) => {
@@ -31,6 +34,11 @@ chrome.runtime.onInstalled.addListener(async (details) => {
         // Open options page on first install
         chrome.runtime.openOptionsPage();
     }
+
+    // Register task plugins
+    await taskRegistry.register(new FormFillTask());
+    await taskRegistry.register(new JobTrackerTask());
+    console.log('[FormSage] Tasks registered:', taskRegistry.getAll().map(t => t.id));
 });
 
 // Message handler for cross-context communication
@@ -137,6 +145,35 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
                 sendResponse({ enabled });
             } catch (error) {
                 sendResponse({ enabled: false, error: error.message });
+            }
+        })();
+        return true;
+    }
+
+    // Track a job application via the job-tracker task
+    if (message.action === 'trackJob') {
+        (async () => {
+            try {
+                const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+                const result = await taskRegistry.runTask('job-tracker', { tab });
+                sendResponse({ success: true, entry: result });
+            } catch (error) {
+                console.error('[FormSage] Track job error:', error);
+                sendResponse({ success: false, error: error.message });
+            }
+        })();
+        return true;
+    }
+
+    // Get all tracked job entries
+    if (message.action === 'getTrackedJobs') {
+        (async () => {
+            try {
+                const tracker = taskRegistry.get('job-tracker');
+                const entries = tracker ? await tracker.getEntries() : [];
+                sendResponse({ success: true, entries });
+            } catch (error) {
+                sendResponse({ success: false, error: error.message });
             }
         })();
         return true;
